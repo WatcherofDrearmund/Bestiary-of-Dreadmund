@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191511">
+  <meta name="description" content="Иллюстрированный свод существ Дредмунда: их облик, среда обитания, происхождение и степень опасности.">
+  <title>Бестиарий Дредмунда</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Перейти к бестиарию</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Бестиарий Дредмунда, главная"><span class="seal" aria-hidden="true">Д</span><span>ДРЕДМУНД<small>БЕСТИАРИЙ</small></span></a>
+      <nav aria-label="Основная навигация"><a href="#catalog">Существа</a><a href="#about">О бестиарии</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-inner">
+        <div class="intro">
+          <div class="eyebrow"><span aria-hidden="true">✦</span> Иллюстрированный свод существ</div>
+          <h1 id="main-title">Бестиарий<br><em>Дредмунда</em></h1>
+          <p>От тёмных пещер до самых глубин подземного мира. Облик, повадки, происхождение и опасность существ, населяющих Дредмунд.</p>
+          <a class="primary" href="#catalog">Открыть бестиарий <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Две иллюстрированные страницы бестиария">
+          <a class="folio folio-back" href="#kobolds" data-open="kobolds"><img src="bestiary/kobolds.webp" alt="На пергаменте изображены красные кобольды с пращами"></a>
+          <a class="folio folio-front" href="#goblins" data-open="goblins"><img src="bestiary/goblins.webp" alt="На пергаменте изображены гоблины с луками и анатомическими пометками"></a>
+          <span class="art-caption">Листы бестиария · Подземные обитатели</span>
+        </div>
+      </div>
+    </section>
+    <section class="catalog section" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Свод наблюдений</p><h2 id="catalog-title">Существа Дредмунда</h2></div>
+        <p id="result-count" class="count" aria-live="polite">2 вида</p>
+      </div>
+      <div class="toolbar">
+        <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Поиск существ</span><input id="search" type="search" placeholder="Найти существо…" autocomplete="off"></label>
+        <div class="filters" aria-label="Фильтр по опасности">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="filter" data-filter="low" aria-pressed="false">Невысокая опасность</button>
+          <button type="button" class="filter" data-filter="medium" aria-pressed="false">Средняя в группе</button>
+        </div>
+      </div>
+      <div class="creatures" id="creatures">
+        <article class="creature" data-creature="goblins" data-risk="low medium" data-search="гоблины гоблин goblins пещеры луки грибы">
+          <a class="plate-preview" href="#goblins" data-open="goblins" aria-label="Открыть иллюстрацию гоблинов"><img src="bestiary/goblins.webp" alt="Бестиарная таблица гоблинов: полный рост, голова, когти и пещерная группа" loading="lazy"><span class="plate-action">Рассмотреть лист <span aria-hidden="true">↗</span></span></a>
+          <div class="creature-copy">
+            <p class="creature-type">Подземные обитатели</p><h3>Гоблины</h3>
+            <p class="summary">Жилистые пещерные хищники, предпочитающие луки, темноту и охоту большими группами.</p>
+            <dl class="facts"><div><dt>Рост</dt><dd>90–130 см</dd></div><div><dt>Среда</dt><dd>Пещеры</dd></div><div><dt>Оружие</dt><dd>Луки</dd></div></dl>
+            <div class="danger pair"><span class="dot low"></span> Низкая в одиночку <span class="dot medium"></span> Средняя в группе</div>
+            <a class="read" href="#goblins" data-open="goblins">Читать запись <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="creature" data-creature="kobolds" data-risk="low" data-search="кобольды кобольд kobolds драконы древние пещеры пращи камни йхеримм">
+          <a class="plate-preview" href="#kobolds" data-open="kobolds" aria-label="Открыть иллюстрацию кобольдов"><img src="bestiary/kobolds.webp" alt="Бестиарная таблица кобольдов: красная чешуя, рога, хвост и пещерная стая" loading="lazy"><span class="plate-action">Рассмотреть лист <span aria-hidden="true">↗</span></span></a>
+          <div class="creature-copy">
+            <p class="creature-type">Подземные обитатели</p><h3>Кобольды</h3>
+            <p class="summary">Бывшие питомцы Древних. Кровь огненных драконов изменила их облик, но не звериные повадки.</p>
+            <dl class="facts"><div><dt>Рост</dt><dd>70–100 см</dd></div><div><dt>Среда</dt><dd>Глубокие пещеры</dd></div><div><dt>Оружие</dt><dd>Пращи</dd></div></dl>
+            <div class="danger"><span class="dot low"></span> Невысокая опасность</div>
+            <a class="read" href="#kobolds" data-open="kobolds">Читать запись <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="empty" hidden>Ни одного существа не найдено. <button id="reset" type="button">Сбросить фильтры</button></p>
+    </section>
+    <section id="about" class="about section"><div class="about-inner"><div class="ornament" aria-hidden="true">✦</div><div><h2>О бестиарии</h2><p>Бестиарий Дредмунда — свод иллюстраций и описаний существ этого мира. Каждая запись объединяет сведения об облике, поведении, среде обитания и опасности. Свод будет расширяться по мере появления новых записей.</p></div></div></section>
+  </main>
+  <footer><span>Бестиарий Дредмунда</span><a href="https://github.com/WatcherofDrearmund/Bestiary-of-Dreadmund">Репозиторий проекта ↗</a></footer>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <div class="reader-top"><a id="open-image" href="#" target="_blank" rel="noopener">Оригинал иллюстрации ↗</a><button type="button" id="close-reader" aria-label="Закрыть запись">×</button></div>
+    <div class="reader-grid">
+      <div class="reader-art"><img id="reader-image" alt=""></div>
+      <div class="reader-content"><p class="eyebrow">Бестиарий Дредмунда</p><h2 id="reader-title"></h2><p class="reader-meta" id="reader-meta"></p><div id="reader-body"></div></div>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">Полные изображения доступны по ссылкам: <a href="bestiary/goblins.webp">Гоблины</a> · <a href="bestiary/kobolds.webp">Кобольды</a>.</p></noscript>
+</body>
+</html>

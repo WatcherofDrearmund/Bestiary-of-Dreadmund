@@ -1,0 +1,82 @@
+"use strict";
+const entries = {
+  goblins: {
+    title: "Гоблины", image: "bestiary/goblins.webp", meta: "90–130 см · Опасность: низкая в одиночку, средняя в группе",
+    sections: [
+      ["Среда обитания", "Невысокие существа, обитающие в тёмных подземных пещерах. Они держатся большими группами и редко выходят на солнечный свет: их кожа получает ожоги от солнца."],
+      ["Внешность", "Худощавое, жилистое тело, короткие заострённые уши и хищные зелёные глаза. Лицо круглое, с дыхательными отверстиями вместо выступающего носа. Зубы острые и кривые, пальцы оканчиваются когтями. Цвет кожи варьируется от салатового до изумрудного."],
+      ["Рацион и повадки", "Предпочитают мясо и грибы. Кровожадны и, в отличие от орков, никогда не берут пленников."],
+      ["Вооружение и опасность", "Предпочитают луки и примитивную броню. Одиночная особь представляет низкую опасность, но большая группа — среднюю."]
+    ]
+  },
+  kobolds: {
+    title: "Кобольды", image: "bestiary/kobolds.webp", meta: "70–100 см · Опасность: невысокая",
+    sections: [
+      ["Среда обитания", "Живут стаями в пещерах, ещё глубже, чем гоблины. Уступают гоблинам в интеллекте."],
+      ["Происхождение", "Давным-давно кобольды были питомцами Древних. Когда их хозяева были низвергнуты ангелами и демонами в Йхеримм, кобольды стали служить огненным драконам и испили драконьей крови, которая преобразила их облик."],
+      ["Внешность", "Тёмно-красные существа с вытянутой мордой, небольшими рожками, хвостом, острыми зубами и когтями. Тело покрыто мелкой чешуёй. Могут передвигаться на двух ногах, но предпочитают использовать все четыре конечности."],
+      ["Повадки и вооружение", "Характер хаотичный и непредсказуемый. Охотятся стаями, используют камни и пращи. Получив достаточно сильный удар, могут обратиться в бегство. Степень опасности невысокая."]
+    ]
+  }
+};
+const cards = [...document.querySelectorAll("[data-creature]")];
+const search = document.querySelector("#search");
+const filters = [...document.querySelectorAll("[data-filter]")];
+let filter = "all";
+function update() {
+  const q = search.value.trim().toLocaleLowerCase("ru");
+  let count = 0;
+  cards.forEach(card => {
+    const visible = (!q || card.dataset.search.includes(q)) && (filter === "all" || card.dataset.risk.split(" ").includes(filter));
+    card.hidden = !visible; if (visible) count++;
+  });
+  document.querySelector("#result-count").textContent = count === 1 ? "1 вид" : count === 0 ? "0 видов" : count + " вида";
+  document.querySelector("#empty").hidden = count !== 0;
+}
+function setFilter(value) {
+  filter = value;
+  filters.forEach(button => { const selected = button.dataset.filter === value; button.classList.toggle("active",selected); button.setAttribute("aria-pressed",String(selected)); });
+  update();
+}
+search.addEventListener("input", update);
+filters.forEach(button => button.addEventListener("click", () => setFilter(button.dataset.filter)));
+document.querySelector("#reset").addEventListener("click", () => {search.value = "";setFilter("all");search.focus();});
+const dialog = document.querySelector("#reader");
+const readerTitle = document.querySelector("#reader-title");
+const readerImage = document.querySelector("#reader-image");
+const readerMeta = document.querySelector("#reader-meta");
+const readerBody = document.querySelector("#reader-body");
+let trigger = null;
+function openEntry(id, source) {
+  const entry = entries[id]; if (!entry) return;
+  if (source) trigger = source;
+  readerTitle.textContent = entry.title;
+  readerImage.src = entry.image; readerImage.alt = "Иллюстрированная страница: " + entry.title;
+  document.querySelector("#open-image").href = entry.image;
+  readerMeta.textContent = entry.meta;
+  readerBody.replaceChildren();
+  entry.sections.forEach(([heading,body]) => {
+    const h = document.createElement("h3"); h.textContent = heading;
+    const p = document.createElement("p"); p.textContent = body; readerBody.append(h,p);
+  });
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0; document.body.style.overflow = "hidden";
+  document.querySelector("#close-reader").focus();
+}
+document.querySelectorAll("[data-open]").forEach(link => link.addEventListener("click", e => {
+  e.preventDefault(); const id = link.dataset.open;
+  if (location.hash !== "#" + id) history.pushState(null,"","#"+id);
+  openEntry(id,link);
+}));
+document.querySelector("#close-reader").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
+dialog.addEventListener("close", () => {
+  document.body.style.overflow = "";
+  if (entries[location.hash.slice(1)]) history.replaceState(null,"","#catalog");
+  if (trigger) trigger.focus({preventScroll:true});
+  trigger = null;
+});
+function syncHash() { const id = location.hash.slice(1); if (entries[id]) openEntry(id); else if (dialog.open) dialog.close(); }
+window.addEventListener("popstate", syncHash);
+window.addEventListener("hashchange",syncHash);
+syncHash();
