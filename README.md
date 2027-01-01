@@ -5,3 +5,4 @@
 ## Существа
 
 - [Гоблины](bestiary/goblins.webp)
+- [Кобольды](bestiary/kobolds.webp)
