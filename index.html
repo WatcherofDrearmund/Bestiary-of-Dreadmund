@@ -40,30 +40,39 @@
       </div>
       <div class="toolbar">
         <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Поиск существ</span><input id="search" type="search" placeholder="Найти существо…" autocomplete="off"></label>
-        <div class="filters" aria-label="Фильтр по опасности">
-          <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" class="filter" data-filter="low" aria-pressed="false">Невысокая опасность</button>
-          <button type="button" class="filter" data-filter="medium" aria-pressed="false">Средняя в группе</button>
-        </div>
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">Все существа</button>
       </div>
+      <section class="risk-guide" aria-labelledby="risk-title">
+        <h3 id="risk-title">Классификация опасности</h3>
+        <div class="risk-scale" role="group" aria-label="Фильтр по уровню опасности">
+          <button type="button" class="risk-level filter" data-filter="1" data-level="1" aria-pressed="false"><span class="rank">1</span><span>Безобидные</span></button>
+          <button type="button" class="risk-level filter" data-filter="2" data-level="2" aria-pressed="false"><span class="rank">2</span><span>Невысокая опасность</span></button>
+          <button type="button" class="risk-level filter" data-filter="3" data-level="3" aria-pressed="false"><span class="rank">3</span><span>Низкая опасность</span></button>
+          <button type="button" class="risk-level filter" data-filter="4" data-level="4" aria-pressed="false"><span class="rank">4</span><span>Средняя опасность</span></button>
+          <button type="button" class="risk-level filter" data-filter="5" data-level="5" aria-pressed="false"><span class="rank">5</span><span>Высокая опасность</span></button>
+          <button type="button" class="risk-level filter" data-filter="6" data-level="6" aria-pressed="false"><span class="rank">6</span><span>Очень высокая опасность</span></button>
+          <button type="button" class="risk-level filter" data-filter="7" data-level="7" aria-pressed="false"><span class="rank">7</span><span>Смертельная опасность</span></button>
+        </div>
+        <p>Выберите уровень для фильтрации существ. При разной опасности одиночки и группы учитываются оба уровня.</p>
+      </section>
       <div class="creatures" id="creatures">
-        <article class="creature" data-creature="goblins" data-risk="low medium" data-search="гоблины гоблин goblins пещеры луки грибы">
+        <article class="creature" data-creature="goblins" data-risk="3 4" data-search="гоблины гоблин goblins пещеры луки грибы">
           <a class="plate-preview" href="#goblins" data-open="goblins" aria-label="Открыть иллюстрацию гоблинов"><img src="bestiary/goblins.webp" alt="Бестиарная таблица гоблинов: полный рост, голова, когти и пещерная группа" loading="lazy"><span class="plate-action">Рассмотреть лист <span aria-hidden="true">↗</span></span></a>
           <div class="creature-copy">
             <p class="creature-type">Подземные обитатели</p><h3>Гоблины</h3>
             <p class="summary">Жилистые пещерные хищники, предпочитающие луки, темноту и охоту большими группами.</p>
             <dl class="facts"><div><dt>Рост</dt><dd>90–130 см</dd></div><div><dt>Среда</dt><dd>Пещеры</dd></div><div><dt>Оружие</dt><dd>Луки</dd></div></dl>
-            <div class="danger pair"><span class="dot low"></span> Низкая в одиночку <span class="dot medium"></span> Средняя в группе</div>
+            <div class="danger pair"><span class="risk-tag" data-level="3"><span class="rank">3</span> Низкая опасность · одиночка</span><span class="risk-tag" data-level="4"><span class="rank">4</span> Средняя опасность · группа</span></div>
             <a class="read" href="#goblins" data-open="goblins">Читать запись <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="creature" data-creature="kobolds" data-risk="low" data-search="кобольды кобольд kobolds драконы древние пещеры пращи камни йхеримм">
+        <article class="creature" data-creature="kobolds" data-risk="2" data-search="кобольды кобольд kobolds драконы древние пещеры пращи камни йхеримм">
           <a class="plate-preview" href="#kobolds" data-open="kobolds" aria-label="Открыть иллюстрацию кобольдов"><img src="bestiary/kobolds.webp" alt="Бестиарная таблица кобольдов: красная чешуя, рога, хвост и пещерная стая" loading="lazy"><span class="plate-action">Рассмотреть лист <span aria-hidden="true">↗</span></span></a>
           <div class="creature-copy">
             <p class="creature-type">Подземные обитатели</p><h3>Кобольды</h3>
             <p class="summary">Бывшие питомцы Древних. Кровь огненных драконов изменила их облик, но не звериные повадки.</p>
             <dl class="facts"><div><dt>Рост</dt><dd>70–100 см</dd></div><div><dt>Среда</dt><dd>Глубокие пещеры</dd></div><div><dt>Оружие</dt><dd>Пращи</dd></div></dl>
-            <div class="danger"><span class="dot low"></span> Невысокая опасность</div>
+            <div class="danger"><span class="risk-tag" data-level="2"><span class="rank">2</span> Невысокая опасность</span></div>
             <a class="read" href="#kobolds" data-open="kobolds">Читать запись <span aria-hidden="true">→</span></a>
           </div>
         </article>
