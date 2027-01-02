@@ -6,11 +6,11 @@
 
 ## Существа
 
-| [Гоблины](bestiary/goblins.webp) | [Кобольды](bestiary/kobolds.webp) | [Варги](bestiary/vargs.webp) | [Орки](bestiary/orcs.webp) |
-| :---: | :---: | :---: | :---: |
-| <a href="bestiary/goblins.webp"><img src="bestiary/goblins.webp" alt="Лист бестиария: гоблины" width="360"></a> | <a href="bestiary/kobolds.webp"><img src="bestiary/kobolds.webp" alt="Лист бестиария: кобольды" width="360"></a> | <a href="bestiary/vargs.webp"><img src="bestiary/vargs.webp" alt="Лист бестиария: варги" width="360"></a> | <a href="bestiary/orcs.webp"><img src="bestiary/orcs.webp" alt="Лист бестиария: орки" width="360"></a> |
-| Рост: 90–130 см | Рост: 70–100 см | Размер: 160–190 см | Рост: до 210 см |
-| Опасность: 3 (одиночка), 4 (группа) | Опасность: 2 | Опасность: 4–5 (по возрасту) | Опасность: 4–5 |
+| [Гоблины](bestiary/goblins.webp) | [Кобольды](bestiary/kobolds.webp) | [Варги](bestiary/vargs.webp) | [Орки](bestiary/orcs.webp) | [Тролли](bestiary/trolls.webp) |
+| :---: | :---: | :---: | :---: | :---: |
+| <a href="bestiary/goblins.webp"><img src="bestiary/goblins.webp" alt="Лист бестиария: гоблины" width="360"></a> | <a href="bestiary/kobolds.webp"><img src="bestiary/kobolds.webp" alt="Лист бестиария: кобольды" width="360"></a> | <a href="bestiary/vargs.webp"><img src="bestiary/vargs.webp" alt="Лист бестиария: варги" width="360"></a> | <a href="bestiary/orcs.webp"><img src="bestiary/orcs.webp" alt="Лист бестиария: орки" width="360"></a> | <a href="bestiary/trolls.webp"><img src="bestiary/trolls.webp" alt="Лист бестиария: тролли" width="360"></a> |
+| Рост: 90–130 см | Рост: 70–100 см | Размер: 160–190 см | Рост: до 210 см | Разновидности: холмистые, горные, пещерные |
+| Опасность: 3 (одиночка), 4 (группа) | Опасность: 2 | Опасность: 4–5 (по возрасту) | Опасность: 4–5 | Опасность: 5 |
 
 ## Классификация опасности
 
